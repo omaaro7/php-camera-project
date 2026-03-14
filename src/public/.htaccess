@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /hack/php-camera-project/src/public/
+
+# Redirect all requests to index.php except for existing files and directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Allow access to assets in public directory
+RewriteRule ^(css|js|images)/ - [L]
